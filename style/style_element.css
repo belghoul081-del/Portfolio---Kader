@@ -226,11 +226,6 @@
     display: block;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .tech-icon {
-        transition: opacity 0.7s ease;
-    }
-}
 
 @media (max-width: 720px) {
     .elements-panel {
