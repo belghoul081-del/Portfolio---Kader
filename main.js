@@ -116,21 +116,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const techIcons = [...document.querySelectorAll(".tech-icon")];
 
   function startIconRoaming() {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
     techIcons.forEach((icon) => {
       icon.classList.add("is-visible");
 
-      // respect reduced-motion: reveal the icons in place, skip the
-      // continuous wandering
-      if (reduceMotion) return;
-
       const wander = () => {
-        // pick a fresh random spot anywhere in the current viewport,
-        // each time this runs, so the icon roams the full page rather
-        // than a fixed frame
         const w = icon.offsetWidth || 110;
         const h = icon.offsetHeight || 110;
         const margin = 12;
@@ -139,8 +128,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const x = margin + Math.random() * maxX;
         const y = margin + Math.random() * maxY;
 
-        // vary how long the glide to the next spot takes, so the icons
-        // don't all drift in lockstep
         const duration = 5 + Math.random() * 6; // 5s – 11s
         icon.style.transitionDuration = `${duration}s`;
         icon.style.transform = `translate(${x}px, ${y}px)`;
@@ -148,7 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
         window.setTimeout(wander, duration * 1000);
       };
 
-      // stagger each icon's first move so they don't all start together
       window.setTimeout(wander, Math.random() * 2500);
     });
   }
@@ -165,17 +151,16 @@ document.addEventListener("DOMContentLoaded", () => {
             }
           });
         },
-        { threshold: 0.35 },
+        // threshold منخفض حتى يعمل على الهاتف مهما كان طول القسم
+        { threshold: 0.05 },
       );
 
       revealObserver.observe(explorerSection);
     } else {
-      // fallback: browsers without IntersectionObserver just show the icons
       explorerSection.classList.add("in-view");
       startIconRoaming();
     }
   }
-
   /* ---------- 3. "Project" button jumps to the projects section ---------- */
 
   document.querySelectorAll('[data-nav="project"]').forEach((btn) => {
