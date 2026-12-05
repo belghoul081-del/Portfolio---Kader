@@ -81,7 +81,10 @@
     }
 }
 
-
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+    }
+}
 
 /* ---- responsive ---- */
 @media (max-width: 720px) {
